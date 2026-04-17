@@ -148,8 +148,10 @@
     </footer>
 
   <script>
-    // For current testing, default to local HTTPS API unless apiBase query param overrides it.
-    const PROD_API_BASE = "https://localhost:7003";
+    // Supports both handoff formats:
+    // - https://app.servicesuitecloud.com/WhatsappApi
+    // - https://app.servicesuitecloud.com/WhatsappApi/api
+    const PROD_API_BASE = "https://app.servicesuitecloud.com/WhatsappApi";
     const LOCAL_API_BASE = "https://localhost:7003";
     const API_BASE_STORAGE_KEY = "merchantReferralApiBase";
     const REQUEST_TIMEOUT_MS = 20000;
@@ -188,7 +190,14 @@
     const API_BASE = resolveApiBase();
 
     function apiUrl(path) {
-      return API_BASE + path;
+      const normalizedPath = String(path || "").startsWith("/") ? String(path || "") : "/" + String(path || "");
+      const baseWithoutApiSuffix = /\/api$/i.test(API_BASE)
+        ? API_BASE.replace(/\/api$/i, "")
+        : API_BASE;
+      const effectiveBase = normalizedPath.startsWith("/api/") || normalizedPath === "/api"
+        ? baseWithoutApiSuffix
+        : API_BASE;
+      return effectiveBase + normalizedPath;
     }
 
     function normalizePhone(phone) {
