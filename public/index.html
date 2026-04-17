@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Merchant Referral</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit merchant referrals quickly">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23009933'/%3E%3Ctext x='50' y='58' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    nav.site-nav{background:transparent;padding:18px 24px;display:flex;justify-content:center}
+    nav .nav-inner{width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between}
+    nav a.brand{display:flex;align-items:center;gap:10px;color:#0b1220;text-decoration:none;font-weight:700}
+    nav a.brand .logo{width:40px;height:40px;border-radius:8px;font-size:1rem}
+    .hero{background:linear-gradient(180deg, rgba(0,153,51,0.06), rgba(245,247,250,0));padding:36px 0}
+    :root{--accent:#009933;--accent-700:#007a29;--bg:#f5f7fa;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0;background:var(--bg);color:#111}
+    .page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:720px;background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.08);padding:28px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-700));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:1.25rem;margin:0}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:.9rem;color:#111;margin-bottom:6px}
+    input[type=text],input[type=email],input[type=number],select{width:100%;padding:10px 12px;border:1px solid #e6e9ee;border-radius:8px;font-size:1rem}
+    input:focus,select:focus{outline:2px solid rgba(0,153,51,0.15);border-color:var(--accent)}
+    .checkbox{display:flex;align-items:center;gap:8px}
+    .actions{display:flex;gap:10px;justify-content:flex-end;grid-column:1/-1;margin-top:6px}
+    button{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    button.secondary{background:#eef2f3;color:#111;border:1px solid #e6e9ee}
+    .message{grid-column:1/-1;margin-top:6px;font-weight:600}
+    .success{color:green}
+    .error{color:#b91c1c}
+    .api-target{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+
+    @media (max-width:640px){form{grid-template-columns:1fr} .actions{justify-content:stretch} .actions button{width:100%}}
+    footer.site-footer{padding:20px 24px;color:#566270;font-size:0.9rem}
+    footer .footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .fade-in{animation:fadeUp .45s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <nav class="site-nav fade-in" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="logo">M</div>
+        <div>
+          <div style="font-size:1rem">Merchant Portal</div>
+          <div style="font-size:.75rem;color:var(--muted)">Referrals & onboarding</div>
+        </div>
+      </a>
+      <div class="nav-links" style="color:var(--muted);font-size:.95rem">
+        <a href="#" style="margin-right:14px;color:inherit;text-decoration:none">Home</a>
+        <a href="#" style="margin-right:14px;color:inherit;text-decoration:none">Docs</a>
+        <a href="#" style="color:inherit;text-decoration:none">Help</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+  <div class="page">
+    <main class="card" role="main">
+      <header>
+        <div class="logo">M</div>
+        <div>
+          <h1>Merchant Referral</h1>
+          <p class="lead">Help merchants join quickly — fields marked required are mandatory.</p>
+        </div>
+      </header>
+
+      <form id="merchantReferralForm" novalidate>
+        <p class="api-target">API target: <span id="apiTarget"></span></p>
+
+        <div>
+          <label for="referrerPhone">Referrer Phone</label>
+          <input type="text" id="referrerPhone" name="referrerPhone" placeholder="e.g. +254700000000" required>
+        </div>
+
+        <div>
+          <label for="merchantCode">Merchant Code</label>
+          <input type="text" id="merchantCode" name="merchantCode" placeholder="Merchant code" required>
+        </div>
+
+        <div>
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="First name" required>
+        </div>
+
+        <div>
+          <label for="otherName">Other Name</label>
+          <input type="text" id="otherName" name="otherName" placeholder="Other / last name" required>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div>
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" name="phone" placeholder="Contact phone" required>
+        </div>
+
+        <div>
+          <label for="phoneModel">Phone Model</label>
+          <select id="phoneModel" name="phoneModel" required>
+            <option value="">Loading...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="county">County</label>
+          <select id="county" name="county" required>
+            <option value="">Loading...</option>
+          </select>
+        </div>
+
+        <label class="checkbox full" for="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>I give consent</span>
+        </label>
+
+        <div class="actions full">
+          <button id="submitBtn" type="submit">Submit Referral</button>
+          <button type="reset" id="resetBtn" class="secondary">Reset</button>
+        </div>
+
+        <div id="message" class="message"></div>
+      </form>
+    </main>
+  </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Merchant Portal — All rights reserved.</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a href="#" aria-label="twitter" style="color:var(--muted);text-decoration:none">Twitter</a>
+          <a href="#" aria-label="linkedin" style="color:var(--muted);text-decoration:none">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // For current testing, default to local HTTPS API unless apiBase query param overrides it.
+    const PROD_API_BASE = "https://localhost:7003";
+    const LOCAL_API_BASE = "https://localhost:7003";
+    const API_BASE_STORAGE_KEY = "merchantReferralApiBase";
+    const REQUEST_TIMEOUT_MS = 20000;
+
+    const form = document.getElementById("merchantReferralForm");
+    const msgEl = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
+    const apiTarget = document.getElementById("apiTarget");
+
+    function normalizeBaseUrl(url) {
+      return String(url || "").trim().replace(/\/$/, "");
+    }
+
+    function resolveApiBase() {
+      const queryApiBase = new URLSearchParams(window.location.search).get("apiBase");
+      if (queryApiBase) {
+        const normalized = normalizeBaseUrl(queryApiBase);
+        try {
+          localStorage.setItem(API_BASE_STORAGE_KEY, normalized);
+        } catch {
+        }
+        return normalized;
+      }
+
+      try {
+        const saved = normalizeBaseUrl(localStorage.getItem(API_BASE_STORAGE_KEY));
+        if (saved) return saved;
+      } catch {
+      }
+
+      const host = window.location.hostname;
+      const isLocal = host === "localhost" || host === "127.0.0.1";
+      return isLocal ? LOCAL_API_BASE : PROD_API_BASE;
+    }
+
+    const API_BASE = resolveApiBase();
+
+    function apiUrl(path) {
+      return API_BASE + path;
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").trim().replace(/\s+/g, "");
+    }
+
+    function setMessage(text, kind) {
+      msgEl.textContent = text;
+      msgEl.className = "message " + (kind || "");
+    }
+
+    function withTimeoutFetch(url, options) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
+    async function parseApiError(res) {
+      const contentType = res.headers.get("content-type") || "";
+      try {
+        if (contentType.includes("application/json")) {
+          const json = await res.json();
+          return json.message || json.error || JSON.stringify(json);
+        }
+        return await res.text();
+      } catch {
+        return "Request failed";
+      }
+    }
+
+    function setSelectOptions(selectEl, placeholder, list) {
+      const options = Array.isArray(list)
+        ? list.map(item => `<option value="${item.id}">${item.name}</option>`).join("")
+        : "";
+      selectEl.innerHTML = `<option value="">${placeholder}</option>` + options;
+    }
+
+    async function loadPhoneModels() {
+      const sel = document.getElementById("phoneModel");
+      try {
+        const res = await withTimeoutFetch(apiUrl("/api/Leads/GetPhoneModels"), {
+          method: "GET",
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) {
+          throw new Error(await parseApiError(res) || "Failed to load phone models");
+        }
+
+        const list = await res.json();
+        setSelectOptions(sel, "Select phone model", list);
+      } catch (err) {
+        console.error("Phone models error:", err);
+        setSelectOptions(sel, "Select phone model", [
+          { id: "1", name: "Model A (sample)" },
+          { id: "2", name: "Model B (sample)" }
+        ]);
+        setMessage("Phone models unavailable from API.", "error");
+      }
+    }
+
+    async function loadCounties() {
+      const sel = document.getElementById("county");
+      try {
+        const res = await withTimeoutFetch(apiUrl("/api/Leads/GetCounties"), {
+          method: "GET",
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) {
+          throw new Error(await parseApiError(res) || "Failed to load counties");
+        }
+
+        const list = await res.json();
+        setSelectOptions(sel, "Select county", list);
+      } catch (err) {
+        console.error("Counties error:", err);
+        setSelectOptions(sel, "Select county", [
+          { id: "47", name: "Nairobi (sample)" },
+          { id: "1", name: "Mombasa (sample)" }
+        ]);
+        setMessage("Counties unavailable from API.", "error");
+      }
+    }
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      setMessage("", "");
+
+      if (!form.checkValidity()) {
+        setMessage("Please fill all required fields correctly.", "error");
+        return;
+      }
+
+      const data = {
+        referrerPhone: normalizePhone(document.getElementById("referrerPhone").value),
+        firstName: document.getElementById("firstName").value.trim(),
+        otherName: document.getElementById("otherName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: normalizePhone(document.getElementById("phone").value),
+        phoneModel: Number(document.getElementById("phoneModel").value || 0),
+        county: Number(document.getElementById("county").value || 0),
+        consent: document.getElementById("consent").checked,
+        merchantCode: document.getElementById("merchantCode").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const response = await withTimeoutFetch(apiUrl("/api/Leads/SubmitMerchantReferralProspect"), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+          const err = await parseApiError(response);
+          throw new Error(err || "Submission failed");
+        }
+
+        setMessage("Referral submitted successfully!", "success");
+        form.reset();
+      } catch (err) {
+        if (err && (err.name === "TypeError" || err.name === "AbortError")) {
+          setMessage("Request blocked by CORS or network timeout. Backend must allow this website origin.", "error");
+        } else {
+          setMessage("Error: " + (err.message || err), "error");
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Referral";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      apiTarget.textContent = API_BASE;
+      loadPhoneModels();
+      loadCounties();
+    });
+  </script>
+</body>
+</html>

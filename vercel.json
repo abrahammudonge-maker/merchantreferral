@@ -1,0 +1,16 @@
+{
+  "public": "public",
+  "buildCommand": "echo 'No build needed'",
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "env": {
+    "API_ENDPOINT": "@api_endpoint"
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

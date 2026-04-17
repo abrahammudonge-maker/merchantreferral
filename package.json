@@ -1,0 +1,12 @@
+{
+  "name": "merchant-referral-form",
+  "version": "1.0.0",
+  "description": "Merchant Referral Form",
+  "scripts": {
+    "dev": "http-server -p 3000 -c-1",
+    "build": "echo 'No build needed for static site'"
+  },
+  "keywords": ["referral", "merchant"],
+  "author": "",
+  "license": "MIT"
+}
